@@ -1,0 +1,107 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --background: #f8fafc;
+  --foreground: #0f172a;
+}
+
+.dark {
+  --background: #020617;
+  --foreground: #e2e8f0;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+}
+
+html {
+  color-scheme: light;
+}
+
+html.dark {
+  color-scheme: dark;
+}
+
+.dark body {
+  background: #020617;
+  color: #f1f5f9;
+}
+
+/* 提升夜间模式文本可读性 */
+.dark .text-slate-500 {
+  color: #cbd5e1;
+}
+
+.dark .text-slate-600,
+.dark .text-slate-700 {
+  color: #e2e8f0;
+}
+
+.dark .text-slate-800,
+.dark .text-slate-900 {
+  color: #f8fafc;
+}
+
+/* 统一夜间卡片与输入底色，避免亮底暗字或暗底暗字 */
+.dark .bg-white,
+.dark .bg-white\/70,
+.dark .bg-white\/75,
+.dark .bg-white\/80,
+.dark .bg-white\/85,
+.dark .bg-white\/90 {
+  background-color: #0f172a !important;
+}
+
+.dark .bg-slate-50,
+.dark .bg-slate-50\/70,
+.dark .bg-slate-100,
+.dark .bg-slate-100\/80 {
+  background-color: #111827 !important;
+}
+
+.dark .border-slate-200,
+.dark .border-slate-300,
+.dark .border-white\/60,
+.dark .border-white\/70 {
+  border-color: #334155 !important;
+}
+
+.dark input,
+.dark textarea,
+.dark select {
+  color: #f8fafc;
+  background-color: #0b1220;
+  border-color: #334155;
+}
+
+.dark input::placeholder,
+.dark textarea::placeholder {
+  color: #94a3b8;
+}
+
+::selection {
+  background: #bfdbfe;
+  color: #0f172a;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #cbd5e1 transparent;
+}
+
+input,
+textarea,
+select,
+button {
+  transition: all 0.2s ease;
+}
